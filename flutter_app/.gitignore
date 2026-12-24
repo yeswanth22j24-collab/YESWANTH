@@ -1,0 +1,33 @@
+# Flutter / Dart build artifacts
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+pubspec.lock
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Android local config & generated outputs
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+*.apk
+*.aab
+*.jks
+key.properties
+
+# iOS / macOS generated
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+
+# Coverage & logs
+coverage/
+*.log
