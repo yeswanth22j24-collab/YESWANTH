@@ -1,6 +1,6 @@
 # Project Template
 
-Reusable Flutter project template with four top-level folders, an agent commit-progression
+Reusable React Native / Expo project template with four top-level folders, an agent commit-progression
 skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
 
 ## Folder contract
@@ -9,16 +9,16 @@ skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
 |---|---|
 | `assets/` | Screenshots in `assets/screenshots/` for README, changelog and store listings. |
 | `setup/` | Template scaffolding: `.agents/` (commit agent), `keylogger/`, `AGENTS.md`, `COMMIT_COMMAND.md`, this README. |
-| `apk/` | Release APKs copied here after `flutter build apk --release`. Generated, never hand-edited. |
-| `Source-Code/` | The Flutter application. All `flutter` commands run from inside this folder. |
+| `apk/` | Android release artifacts copied here after a production build. Generated, never hand-edited. |
+| `Source-Code/` | The Expo React Native application. Run npm and Expo commands from this folder. |
 
 ## Quick start (for a new project)
 
 1. Copy the four folders into the new repository.
 2. Open your AI chat, add/select an agent or model, then paste the block in `PROMPT.md`,
    filling in **app name**, **statement** and **outcome**.
-3. The agent scaffolds the Flutter app in `Source-Code/`, verifies analyze/test/build, copies the APK
-   into `apk/`, activates the commit agent, and reports the keylogger status.
+3. The agent develops the Expo app in `Source-Code/`, verifies typecheck/build, reports Android
+   release artifacts, activates the commit agent, and reports the keylogger status.
 
 ## The commit agent
 

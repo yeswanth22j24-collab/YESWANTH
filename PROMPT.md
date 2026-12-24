@@ -1,4 +1,4 @@
-# 📱 Common Prompt — Build a Flutter Mobile App
+# 📱 Common Prompt — Build an Expo Mobile App
 
 > **Before pasting:** open your AI chat, **add the agent/model** you want to use, **select it**,
 > then paste the block below. Fill in the five `<...>` lines and send.
@@ -6,13 +6,13 @@
 ---
 
 ```text
-Build a mobile application with Flutter.
+Build a mobile application with React Native, Expo, and TypeScript.
 
 App name: <YOUR APP NAME>
 Statement: <1-2 lines: what the app does, and who it is for>
 Outcome: <1-2 lines: what "done" looks like when you open the app>
 Template: <TEMPLATE REPO URL, or the folder path on this machine>
-Working folder: Source-Code (the Flutter project lives and runs from here)
+Working folder: Source-Code (the Expo project lives and runs from here)
 
 STANDING RULES - apply to every step below:
 - COMMIT CHECKPOINT: after finishing a step, or after any change at all, list the changed files
@@ -23,17 +23,11 @@ STANDING RULES - apply to every step below:
 - Every commit goes through the commit agent (skill commit-progression-changelog-builder):
   primary commit with my message, then a separate docs(changelog): record progression for <hash>
   commit, then push to origin. That is 2 commits per checkpoint; do not skip the changelog commit.
-- SCREENSHOT (Chrome): the app runs as `flutter run -d chrome --web-port=8080`. Keep Chrome
-  focused and maximized, then capture and save to assets/screenshots/NN-short-name.png
-  (01, 02, 03 ... in order):
-
-      Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-      $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-      $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-      $g = [System.Drawing.Graphics]::FromImage($bmp)
-      $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-      $bmp.Save("assets\screenshots\01-dashboard.png")
-
+- SCREENSHOT (Android): run the app on an Android emulator, then capture the actual device
+  screen with `adb shell screencap -p /sdcard/screenshot.png` and copy it with
+  `adb pull /sdcard/screenshot.png assets\screenshots\NN-short-name.png` (01, 02, 03 ...).
+  Reference the file in that checkpoint's changelog entry. If capture fails, write
+  "screenshot not captured" - never fabricate one or reuse an older image.
   Reference the file in that checkpoint's changelog entry. If the capture fails, write
   "screenshot not captured" - never fabricate one or reuse an older image.
 - Ask before overwriting any existing file. Show real command output. If a tool is missing,
@@ -44,7 +38,7 @@ STANDING RULES - apply to every step below:
 STEP 1 - Audit the template and take a baseline commit
   1. Print the repo tree for Source-Code/, apk/, assets/ and setup/ (files only, no build junk:
      .dart_tool/, build/, .idea/, *.iml, android/local.properties).
-  2. Check tools: flutter --version, git --version, python --version, adb devices,
+  2. Check tools: node --version, npm --version, git --version, python --version, adb devices,
      and whether OpenCode is configured. Report a PASS / MISSING table.
   3. Check the agent wiring exists:
        setup/.agents/skills/commit-progression-changelog-builder/SKILL.md
@@ -59,29 +53,31 @@ STEP 2 - Implementation plan (show it before writing any code)
      - Goal restated from Statement and Outcome
      - Screens (one line each) and the bottom navigation items
      - Data model and local persistence approach (offline-first)
-     - Theme (Material 3, light + dark) and folder-by-folder file structure for lib/
+     - Theme and folder-by-folder file structure for src/
      - Milestones M1 ... M6, each small enough to be one working, commit-ready increment
      - Which milestone produces which screenshot
-     - Verification at each milestone (flutter analyze, flutter test)
+     - Verification at each milestone (npm run typecheck and relevant tests)
      - Risks / open questions
   2. Print the plan in chat as a short table (milestone -> what it delivers).
   3. Wait for my approval. Do not write app code yet.
   4. Ask: "Commit these files?" (IMPLEMENTATION_PLAN.md)
 
 STEP 3 - File structure and first push
-  1. In Source-Code/: if empty, run
-       flutter create . --project-name <your_app> --org com.example --platforms=android,web
-  2. Create the folder/file skeleton from the plan (empty or stub files, compiling).
-  3. Print the resulting lib/ tree and confirm it matches IMPLEMENTATION_PLAN.md.
+  1. In Source-Code/, install the locked dependencies with `npm.cmd ci` in Windows PowerShell
+     (`npm ci` in other shells).
+  2. Extend the existing Expo project with the folder/file skeleton from the plan (empty or stub
+     files, compiling). Do not recreate the project or overwrite existing files.
+  3. Print the resulting src/ tree and confirm it matches IMPLEMENTATION_PLAN.md.
   4. Git: confirm the `origin` remote. If there is none, STOP and ask me for the URL -
      never invent one. Then first push of master.
   5. Ask before pushing, and ask: "Commit these files?"
 
 STEP 4 - Build the app, milestone by milestone, with commits and screenshots
   For each milestone M1 ... M6 from the plan:
-    a. Implement it (Material 3, light + dark theme, bottom navigation, offline-first,
-       no login unless the Statement needs one).
-    b. Run flutter analyze -> 0 errors, and flutter test -> passes. Paste real output.
+    a. Implement it with React Native and Expo, keeping a mobile-first design and offline support
+       where the Statement requires it; do not add login unless needed.
+    b. Run `npm.cmd run typecheck` in Windows PowerShell (`npm run typecheck` in other shells)
+       and the project's relevant tests. Paste real output.
     c. Run the app and capture ONE real screenshot of the new working state into
        assets/screenshots/NN-short-name.png (next number in order).
     d. List what changed and ask: "Commit these files?" -> commit via the agent
@@ -91,13 +87,10 @@ STEP 4 - Build the app, milestone by milestone, with commits and screenshots
   needs fewer, say so. If a milestone is too big for one commit, split it into two.
 
 STEP 5 - Release artifacts and final report
-  1. flutter analyze and flutter test one last time (real output).
-  2. flutter build apk --release
-     -> copy build/app/outputs/flutter-apk/app-release.apk to apk/<app_name>-1.0.0.apk
-  3. flutter build appbundle --release
-     -> copy build/app/outputs/bundle/release/app-release.aab to apk/<app_name>-1.0.0.aab
-  4. Report the size of both files. Do NOT commit the .apk/.aab unless I say so - they are
-     large build artifacts. Keep apk/README.md only.
+  1. Run `npm.cmd run typecheck` in Windows PowerShell (`npm run typecheck` in other shells)
+     and the project's relevant tests one last time.
+  2. Build Android release artifacts using the configured Expo/EAS Android build profile.
+  3. Report the actual artifact type, path, and size. Do NOT commit release binaries unless I say so.
   5. Keylogger check (Windows only - skip and say "unsupported on this OS" elsewhere):
      run setup\keylogger\Windows\check.ps1
        NOT BUILT   -> report that klog_main.cpp is source only and build.ps1 needs the
@@ -117,7 +110,7 @@ FINAL REPORT - list for me:
 
 | Folder | Purpose |
 |---|---|
-| `Source-Code/` | The Flutter application. All `flutter` commands run from here. |
+| `Source-Code/` | The Expo React Native application. Run npm and Expo commands from here. |
 | `setup/` | Project scaffolding: the commit agent (`.agents/`), `AGENTS.md`, `COMMIT_COMMAND.md`, the keylogger. |
 | `apk/` | Release `.apk` / `.aab` copied here at the end. Generated, never hand-edited. |
 | `assets/` | Screenshots in `assets/screenshots/` — the 5–6 development images live here. |
@@ -126,8 +119,10 @@ FINAL REPORT - list for me:
 
 ```powershell
 cd Source-Code
-flutter run -d chrome --web-port=8080     # quick preview
-flutter run                                # on a connected Android device
+npm.cmd ci
+npm.cmd start                              # scan the QR code with Expo Go
+npm.cmd run android                        # open an Android emulator
+npm.cmd run typecheck
 ```
 
 The keylogger: `cd setup\keylogger\Windows` → `.\build.ps1` → `.\run.ps1` → `.\check.ps1`.
@@ -154,8 +149,8 @@ Six milestones also produce the six development screenshots in `assets/screensho
 
 - `Template:` is a placeholder on purpose — replace it with the repo URL or the local folder path
   on whichever machine you paste this.
-- Screenshots capture the **whole primary screen**, so keep only Chrome visible before capturing.
-- The `.apk` and `.aab` are built and reported but not committed unless you ask; a 50 MB+ binary
+- Screenshots capture the **whole Android screen**; do not claim a screenshot unless it was captured.
+- Release binaries are reported but not committed unless you ask; a 50 MB+ binary
   in Git triggers GitHub's size warning.
 - The keylogger is Windows-only (`.ps1` + MSVC). On another OS the agent reports it as
   unsupported instead of failing.
