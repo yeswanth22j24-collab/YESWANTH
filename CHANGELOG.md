@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [282cc0e] - 2026-12-24 15:10:40 IST
+
+- **Progression**: `75766f2` --> `66ec69c` --> `282cc0e`
+- **Old Commit Hash**: `75766f2`
+- **New Commit Hash**: `282cc0e`
+- **Timestamp (IST)**: `2026-12-24 15:10:40 IST`
+- **Commit Message**: `feat(services): add pure calculation service for work rate, time, and fuel`
+
+### Progression Summary
+Implemented TractorCalculatorService with pure, validated Dart formulas for work rate, completion time, and fuel cost. Added toDecimalHours() helper and weighted summarizeLogs() calculation for history KPIs. Guards against zero or negative inputs with clear ArgumentError messages.
+
+### Keylogger Report
+Automated agent session - no manual keylogger log content was inspected or fabricated for this checkpoint.
+
+---
+
 ## [75766f2] - 2026-12-24 15:10:19 IST
 
 - **Progression**: `b396284` --> `8ec1442` --> `75766f2`
