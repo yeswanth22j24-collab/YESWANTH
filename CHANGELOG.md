@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5eda2ba] - 2026-12-24 15:10:18 IST
+
+- **Progression**: `1766c3f` --> `4f2dc05` --> `5eda2ba`
+- **Old Commit Hash**: `1766c3f`
+- **New Commit Hash**: `5eda2ba`
+- **Timestamp (IST)**: `2026-12-24 15:10:18 IST`
+- **Commit Message**: `feat(models): add area unit enum and conversion helpers`
+
+### Progression Summary
+Added AreaUnit enum supporting Acres, Hectares, Sq. Meters, Cents, and Gunta. Included exact square-meter conversion factors plus convertTo() and safe parsing helpers. Provides a single source of truth shared across all five app functions.
+
+### Keylogger Report
+Automated agent session - no manual keylogger log content was inspected or fabricated for this checkpoint.
+
+---
+
 ## [1766c3f] - 2026-12-24 15:09:23 IST
 
 - **Progression**: `b2fe77d` --> `9d8b3c8` --> `1766c3f`
