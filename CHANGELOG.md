@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [75766f2] - 2026-12-24 15:10:19 IST
+
+- **Progression**: `b396284` --> `8ec1442` --> `75766f2`
+- **Old Commit Hash**: `b396284`
+- **New Commit Hash**: `75766f2`
+- **Timestamp (IST)**: `2026-12-24 15:10:19 IST`
+- **Commit Message**: `feat(models): add calculation result models for all 5 functions`
+
+### Progression Summary
+Added typed result classes: WorkRateResult, TimeEstimateResult, FuelCostResult, and WorkLogSummary. Included formattedDuration helper on TimeEstimateResult for clean Xh Ym display. Decouples calculation output formatting from UI screens.
+
+### Keylogger Report
+Automated agent session - no manual keylogger log content was inspected or fabricated for this checkpoint.
+
+---
+
 ## [b396284] - 2026-12-24 15:10:18 IST
 
 - **Progression**: `5eda2ba` --> `8b4dcb7` --> `b396284`
